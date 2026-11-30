@@ -6,7 +6,8 @@ import { STORY_STOPS, getStop, type StopId } from '@/data/world'
 import { type Place, useGameStore } from '@/stores/gameStore'
 import { companion, say } from './companion'
 import { enterInterior } from './interiors'
-import { playerRuntime, SPAWN_YAW } from './runtime'
+import { CAMERA_DEFAULTS, cameraRuntime, playerRuntime, SPAWN_YAW } from './runtime'
+import { wrapAngle } from '@/utils/movement'
 import { soundManager } from './sound/SoundManager'
 import { useDayNight } from './dayNight'
 
@@ -56,6 +57,11 @@ export function beginJourney(kind: 'street' | 'work') {
   soundManager.play('open', { volume: 0.8 })
   navigate('/street', true)
   playerRuntime.faceYaw = SPAWN_YAW
+  // the follow camera starts behind the avatar, looking up the avenue at the places to visit.
+  // (the intro left it facing the avatar from the front: "forward" would have walked out of the city)
+  cameraRuntime.yaw = cameraRuntime.targetYaw = wrapAngle(SPAWN_YAW + Math.PI)
+  cameraRuntime.pitch = cameraRuntime.targetPitch = CAMERA_DEFAULTS.pitch
+  cameraRuntime.distance = CAMERA_DEFAULTS.distance
   if (kind === 'street') {
     g.setPhase('transition')
     return

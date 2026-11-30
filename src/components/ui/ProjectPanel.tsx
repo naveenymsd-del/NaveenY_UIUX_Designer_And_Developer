@@ -246,7 +246,7 @@ export function ProjectPanel() {
             </button>
           )}
           <span className="ui-case__count">
-            {inStudio && <button className="ui-case__walk" onClick={onClose}>Back to Project Studio</button>}
+            {inStudio && <button className="ui-case__walk" onClick={onClose} aria-label="Back to Project Studio">Back to <span className="ui-case__long">Project </span>Studio</button>}
             {mode === 'projects' && <button className="ui-case__walk" onClick={walk}>Walk to this pavilion</button>}
             {!inStudio && mode !== 'projects' && <>{shown.number} / {String(PROJECTS.length).padStart(2, '0')}</>}
           </span>

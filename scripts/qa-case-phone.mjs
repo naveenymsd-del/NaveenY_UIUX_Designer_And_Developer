@@ -1,8 +1,8 @@
-﻿// Phone check of the case-study header: opens TASK and photographs the top of the panel.
+// Phone check of the case-study header: opens TASK and photographs the top of the panel.
 import { chromium } from 'playwright-core'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--use-angle=d3d11'] })
-for (const [w, h] of [[390, 844], [360, 740]]) {
+for (const [w, h] of [[390, 844], [360, 740], [320, 568], [844, 390]]) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true })).newPage()
   await p.goto('http://localhost:5173/street?debug')
   await p.waitForFunction(() => window.__intro && window.__intro.running, null, { timeout: 90000 })

@@ -21,6 +21,7 @@ const ONBOARDING_KEY = 'naveen-city:onboarding-v2'
 function shouldShowOnboarding(): boolean {
   if (typeof location === 'undefined') return false
   const q = new URLSearchParams(location.search)
+  if (q.get('onboarding') === 'on') return true // QA: the welcome screen together with ?debug
   if (q.has('debug') || q.get('onboarding') === 'off') return false
   try {
     if (localStorage.getItem(ONBOARDING_KEY) === 'off') return false

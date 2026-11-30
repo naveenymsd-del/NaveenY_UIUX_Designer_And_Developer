@@ -406,6 +406,8 @@
   flex-direction: column;
   /* ~38% of what's visible; never below 272px, where the conversation would get too cramped */
   height: clamp(272px, calc(var(--sheet-vh) * 0.38), calc(var(--sheet-vh) * 0.6));
+  /* short screens (phones in landscape): never up into the top bar */
+  max-height: calc(var(--sheet-vh) - 64px - var(--safe-top));
   margin: 0 calc(8px + var(--safe-right)) 0 calc(8px + var(--safe-left));
   padding: 8px 12px calc(10px + var(--safe-bottom));
   box-sizing: border-box;

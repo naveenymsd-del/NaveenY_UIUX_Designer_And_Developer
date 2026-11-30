@@ -103,6 +103,22 @@
 }
 .ui-layer .ui-tips--hint.is-visible { transform: translate(-50%, 0); }
 .is-desktop .ui-layer .ui-tips--hint { top: auto; bottom: calc(96px + var(--safe-bottom)); }
+/* touch: the minimap owns the top-right corner (ui.css) — the card sits beside it, never over it */
+.is-touch .ui-layer .ui-tips--hint {
+  top: calc(150px + var(--safe-top));
+  left: calc(12px + var(--safe-left));
+  width: min(330px, calc(100vw - 96px - 34px - var(--safe-left) - var(--safe-right)));
+  transform: translate(0, -8px);
+}
+.is-touch .ui-layer .ui-tips--hint.is-visible { transform: none; }
+.is-touch.is-landscape .ui-layer .ui-tips--hint { top: calc(96px + var(--safe-top)); }
+/* very short screens (phones in landscape): a compact card, clear of the joystick below it */
+@media (max-height: 380px) {
+  .is-touch .ui-layer .ui-tips--hint { padding: 10px 44px 10px 14px; }
+  .is-touch .ui-tips--hint .ui-tips__title { font-size: 15px; }
+  .is-touch .ui-tips--hint .ui-tips__sub { margin-top: 2px; font-size: 12.5px; line-height: 1.35; }
+  .is-touch .ui-tips--hint .ui-tips__dots { display: none; }
+}
 .ui-tips__card { animation: ld-stage 0.35s var(--ease-out) both; }
 .ui-tips__title { margin: 0; font-family: var(--font-display) !important; font-size: 16.5px; font-weight: 650 !important; line-height: 1.25; }
 .ui-tips__sub { margin: 4px 0 0; font-size: 13px; line-height: 1.45; opacity: 0.78; }
@@ -162,3 +178,7 @@
   .ui-menu--explore .ui-menu__content { display: none; }
   .ui-menu--explore:has(.ui-explore__more .is-active) .ui-menu__content { display: block; }
 }
+
+/* portrait phones, the hero: its copy fills the screen and already says the welcome — the companion's bubble would sit over the name */
+.app.is-portrait:has(.ui-intro.is-hero) .ui-bubble-anchor,
+.app.is-touch:has(.ui-intro.is-hero) .ui-bubble-anchor { visibility: hidden; }
